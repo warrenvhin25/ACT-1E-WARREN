@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 Warren Playstation Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Roboto', sans-serif; background:#121212; color:#fff; }
+
+/* HERO SECTION */
+.hero {
+    background: url('images/ps-banner.jpg') center/cover no-repeat;
+    height: 350px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position: relative;
+}
+.hero::after {
+    content:'';
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.6);
+}
+.hero h1 {
+    position:relative;
+    font-size:3em;
+    z-index:1;
+    color:#ffcc00;
+    text-shadow:2px 2px 10px #000;
+}
+.hero p {
+    position:relative;
+    z-index:1;
+    font-size:1.2em;
+    margin-top:10px;
+}
+
+/* NAV */
+nav {
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    background:#1f1f1f;
+    padding:12px 0;
+}
+nav button {
+    background:#2c2c2c;
+    color:#fff;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+nav button.active,
+nav button:hover {
+    background:#ffcc00;
+    color:#121212;
+    transform:scale(1.05);
+}
+
+/* SECTIONS */
+.section { display:none; max-width:1200px; margin:40px auto; padding:0 20px; }
+
+/* PRODUCT GRID */
+.products {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:25px;
+}
+
+/* PRODUCT CARD */
+.card {
+    position:relative;
+    overflow:hidden;
+    border-radius:15px;
+    cursor:pointer;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+.card img {
+    width:100%;
+    display:block;
+    height:250px;
+    object-fit:cover;
+    transition: transform 0.5s;
+}
+.card:hover img { transform: scale(1.1); }
+.card .overlay {
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.6);
+    color:#fff;
+    opacity:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    transition:opacity 0.4s;
+}
+.card:hover .overlay { opacity:1; }
+.overlay h3 { font-size:1.5em; }
+.overlay p { font-size:1.2em; color:#ffcc00; font-weight:bold; }
+.overlay button {
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+.overlay button.details { background:#0288d1; color:#fff; }
+.overlay button.details:hover { background:#01579b; transform:scale(1.05); }
+.overlay button.buy { background:#43a047; color:#fff; }
+.overlay button.buy:hover { background:#1b5e20; transform:scale(1.05); }
+
+/* CONTACT */
+#contact { text-align:center; padding:40px 20px; }
+#contact button {
+    background:#ffcc00;
+    color:#121212;
+    padding:15px 30px;
+    border-radius:10px;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+#contact button:hover { background:#ffd633; transform:scale(1.05); }
+
+/* FOOTER */
+footer { background:#1f1f1f; color:#fff; text-align:center; padding:20px 0; margin-top:50px; font-size:0.9em; }
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>Ultimate PlayStation Store</h1>
+        <p>Explore the best PS5, PS4, and PS3 consoles</p>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+<button class="active" onclick="showSection('home', this)">Home</button>
+<button onclick="showSection('products', this)">Products</button>
+<button onclick="showSection('contact', this)">Contact</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section">
+<h2 style="text-align:center; margin-bottom:20px;">Welcome to the Ultimate PlayStation Store!</h2>
+<p style="text-align:center; font-size:1.1em;">Check out our premium PlayStation consoles with unbeatable quality. Hover over products to see details and buy!</p>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="section">
+<h2 style="text-align:center; margin-bottom:25px;">Featured Consoles</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6523/6523167_bd.jpg" alt="PlayStation 5">
+<div class="overlay">
+<h3>PS5</h3>
+<p>₱35,000</p>
+<button class="details" onclick="showDetails('PlayStation 5 - 825GB SSD, Ultra HD Graphics')">Details</button>
+<button class="buy" onclick="buyItem('PS5')">Buy</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i5.walmartimages.com/seo/Restored-Sony-Playstation-PS4-500GB-Black-Console-Refurbished_4d736ff8-6481-42eb-a5c6-7e5ddb31c609.b046945a96012f71bdd9064fb4248e7e.jpeg" alt="PlayStation 4">
+<div class="overlay">
+<h3>PS4</h3>
+<p>₱18,000</p>
+<button class="details" onclick="showDetails('PlayStation 4 - 1TB, Smooth Gameplay')">Details</button>
+<button class="buy" onclick="buyItem('PS4')">Buy</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.denofgeek.com/wp-content/uploads/2018/02/ps3.png" alt="PlayStation 3">
+<div class="overlay">
+<h3>PS3</h3>
+<p>₱10,000</p>
+<button class="details" onclick="showDetails('PlayStation 3 - 500GB, Classic Edition')">Details</button>
+<button class="buy" onclick="buyItem('PS3')">Buy</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+<h2>Contact Us</h2>
+<p>Email: warrenvhin@store.com</p>
+<button onclick="sendMessage()">Send Message</button>
+</div>
+
+<footer>
+<p>© 2026 Ultimate PlayStation Store | All Rights Reserved</p>
+</footer>
+
+<script>
+// Section Navigation
+function showSection(sectionId, btn) {
+    document.querySelectorAll('.section').forEach(sec=>sec.style.display='none');
+    document.getElementById(sectionId).style.display='block';
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+// Buttons
+function showDetails(info){ alert(info); }
+function buyItem(name){ alert("You bought "+name+" successfully! 🎮"); }
+function sendMessage(){ alert("Message sent successfully!"); }
+
+// Show home by default
+showSection('home', document.querySelector('nav button'));
+</script>
+
+</body>
+</html>
